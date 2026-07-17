@@ -23,12 +23,17 @@ export default function IssueCard({ issue, onStatusChange }: Props) {
     <div
       ref={setNodeRef}
       style={style}
-      className={`card ${isDragging ? "dragging" : ""}`}
+      className={`group mb-2 cursor-grab rounded-lg border p-3 shadow-sm transition-all active:cursor-grabbing ${
+        isDragging
+          ? "border-indigo-500/50 bg-zinc-800 opacity-40 shadow-none"
+          : "border-zinc-800 bg-zinc-900 hover:border-zinc-700 hover:bg-zinc-800/70 hover:shadow-md"
+      }`}
       {...attributes}
       {...listeners}
     >
-      <div className="title">{issue.title}</div>
+      <div className="mb-2 text-sm font-medium text-zinc-100">{issue.title}</div>
       <select
+        className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-300 outline-none transition-colors hover:border-zinc-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/40"
         value={issue.status}
         onPointerDown={(e) => e.stopPropagation()}
         onChange={(e) => onStatusChange(issue.id, e.target.value as Status)}

@@ -125,19 +125,26 @@ export default function Board() {
 
   return (
     <>
-      <form className="new-issue" onSubmit={handleAdd}>
+      <form className="mb-6 flex gap-2 sm:mb-8" onSubmit={handleAdd}>
         <input
+          className="flex-1 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 shadow-sm outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
           placeholder="Add a new issue..."
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
-        <button type="submit" disabled={!title.trim()}>
+        <button
+          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
+          type="submit"
+          disabled={!title.trim()}
+        >
           Add
         </button>
       </form>
 
       {loading ? (
-        <div className="empty">Loading...</div>
+        <div className="rounded-lg border border-dashed border-zinc-800 py-10 text-center text-sm text-zinc-500">
+          Loading...
+        </div>
       ) : (
         <DndContext
           sensors={sensors}
@@ -145,7 +152,7 @@ export default function Board() {
           onDragOver={handleDragOver}
           onDragEnd={handleDragEnd}
         >
-          <div className="board">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STATUSES.map((s) => (
               <Column
                 key={s.key}
